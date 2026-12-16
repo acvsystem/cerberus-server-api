@@ -167,7 +167,7 @@ const emiter = new EventEmitter();
 var listClient = { id: '' };
 var agenteList = [];
 
-const task_1 = cron.schedule('52 11 * * *', () => {
+const task_1 = cron.schedule('55 11 * * *', () => {
   console.log('00 10');
   emitVerificationDoc();
 
