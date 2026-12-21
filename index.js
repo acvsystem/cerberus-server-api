@@ -177,8 +177,8 @@ const task_1 = cron.schedule('00 10 * * *', () => {
   });
 });
 
-const task_12 = cron.schedule('25 09 * * *', () => {
-  console.log('25 09');
+const task_12 = cron.schedule('00 07 * * *', () => {
+  console.log('00 07');
   emitVerificationDoc();
 
   pool.query(`SELECT * FROM TB_CLIENTES_CLEAR_FORNT;`).then(([data]) => {
