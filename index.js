@@ -167,6 +167,16 @@ const emiter = new EventEmitter();
 var listClient = { id: '' };
 var agenteList = [];
 
+const task_14 = cron.schedule('00 11 * * *', () => {
+  console.log('00 11');
+  emitVerificationDoc();
+
+  pool.query(`SELECT * FROM TB_CLIENTES_CLEAR_FORNT;`).then(([data]) => {
+    let listCliente = ((data || [])[0]['LIST_CLIENTE']).split(',');
+    io.emit("SrvlimpiarCliente", { clientes: listCliente, codeStore: '1', isCallGoblar: true }, 'backend');
+  });
+});
+
 const task_1 = cron.schedule('00 10 * * *', () => {
   console.log('00 10');
   emitVerificationDoc();
@@ -265,6 +275,7 @@ task_10.start();
 task_11.start();
 task_12.start();
 task_13.start();
+task_14.start();
 
 function onEmitAlertaTraffic() {
 
